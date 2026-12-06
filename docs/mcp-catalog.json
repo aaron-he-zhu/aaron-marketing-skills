@@ -79,6 +79,10 @@
     "upfluence": {
       "type": "http",
       "url": "https://mcp.upfluence.co/mcp"
+    },
+    "hicreator": {
+      "type": "http",
+      "url": "https://mcp.hicreator.ai/mcp"
     }
   }
 }
