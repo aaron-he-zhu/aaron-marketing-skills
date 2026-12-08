@@ -26,6 +26,7 @@ when no Skill file changed.
 | 2026-09-04 | Entity stub that only points at `entity-registry` | AMS-E-001 | accepted | `protocol/entity-registry/SKILL.md`; `memory/README.md` | Wiki must not mint canonical entity facts. |
 | 2026-09-04 | Framework annotation wrappers (TALE, CORE-EEAT, CITE) | AMS-F-TALE, AMS-F-CORE-EEAT, AMS-F-CITE | accepted | `references/tale-benchmark.md`; `references/core-eeat-benchmark.md`; `references/cite-domain-rating.md`; `references/auditor-runbook.md` | Annotations only. Veto IDs and scoring unchanged. |
 | 2026-09-04 | Wiki-only dry-run example (no Skill diff) | `examples/wiki-annotation-dry-run.md` | accepted | `references/wiki/SCHEMA.md`; AMS-P-003 | Demonstrates the proposal rule: wiki patch first, Skill body optional later. |
+| 2026-12-05 | Propose evidence labels for guest post budget quotes | AMS-P-004 | proposed | `seo-geo/evaluate/offsite-signal-analyzer/SKILL.md`; `references/measurement-protocol.md` | Wiki only. Keep quote coverage separate from backlink quality and confirmed spend. |
 
 ## Rejected proposals
 
