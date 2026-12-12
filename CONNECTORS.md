@@ -134,10 +134,10 @@ The influencer-marketing skills use these additional placeholders (plus `~~CRM`,
 
 | Category | Placeholder | Discipline | Example paid tools | Free / own-data path | Agent default |
 |----------|-------------|------------|--------------------|----------------------|---------------|
-| Influencer Database | `~~influencer database` | influencer | Modash, HypeAuditor, Upfluence, GRIN | manual creator CSV (handles + public metrics); **YouTube: `youtube.py` real channel stats (free key, shortlist-vetting scope)** | manual CSV + `youtube.py` for YouTube candidates |
+| Influencer Database | `~~influencer database` | influencer | Modash, HypeAuditor, Upfluence, GRIN, hiCreator | manual creator CSV (handles + public metrics); **YouTube: `youtube.py` real channel stats (free key, shortlist-vetting scope)** | manual CSV + `youtube.py` for YouTube candidates |
 | Social Platform Analytics | `~~social platform analytics` | influencer | IG/TikTok/YouTube creator APIs, Dash Hudson | native creator dashboards (manual export of own/partner data) + keyless oEmbed post metadata (YouTube/TikTok/X) + **`youtube.py` per-video stats** + [IG Graph Business Discovery](https://developers.facebook.com/docs/instagram-platform/instagram-api-with-facebook-login/business-discovery/) (other Business/Creator accounts' follower + media counts via your own IG business account + FB app) | manual export; YouTube → `youtube.py` (free key) |
 | Social Listening | `~~social listening` | both (influencer + social) | Brandwatch, Sprout Social, Talkwalker | keyless bundled connectors — `bluesky.py` (profile/feed/actors) + `fediverse.py` (Mastodon trends/tags + Lemmy) + `discourse.py` (forum health) + `gdelt.py`/`tavily.py` (news/answer **proxy**, always labeled) + Google Alerts / F5Bot / self-host RSSHub; Reddit `.rss` recipe only (keyless `.json` 403 as of 2026-07) | `bluesky.py` + `fediverse.py` + `discourse.py` (keyless); `gdelt.py`/`tavily.py` proxy for the rest |
-| Audience Intelligence | `~~audience intelligence` | influencer | HypeAuditor, Audiense, SparkToro | platform audience demographics (own/manual) | platform native (own) |
+| Audience Intelligence | `~~audience intelligence` | influencer | HypeAuditor, Audiense, SparkToro, hiCreator | platform audience demographics (own/manual) | platform native (own) |
 | Audience Overlap | `~~audience overlap` | influencer | Audiense, SparkToro | manual follower-sample comparison | manual sample |
 | Trend Database | `~~trend database` | both | Exploding Topics, TrendTok | Google Trends / platform trending pages / Tavily news search / Wikipedia pageviews / HN Algolia | Google Trends RSS (`rss_monitor.py`) + `tavily.py search --topic news` + `pageviews.py` |
 | Ad Platform | `~~ad platform` | both (influencer + paid) | Meta Ads, TikTok Ads, Google Ads | native ad manager (own data, manual export); competitor creative via the **ad-transparency libraries** (Meta Ad Library / Google Ads Transparency Center / TikTok CCL — web, keyless) | manual export (own); Tier-2/3 = official self-hosted [Google Ads MCP](https://developers.google.com/google-ads/api/docs/developer-toolkit/mcp-server) (read-only GAQL) |
@@ -167,6 +167,17 @@ verdicts.
   contact-eligibility, exact-recipient/message, and per-dispatch live
   suppression gates; approval alone is insufficient. See the
   [official MCP guide](https://help.upfluence.co/en/articles/15518509-using-the-upfluence-mcp-server).
+- **hiCreator MCP** — official remote Streamable HTTP MCP at
+  `https://mcp.hicreator.ai/mcp`, authenticated with an API key sent as
+  `Authorization: Bearer <key>` (paid, credit-billed). Covers creator search
+  from a brief, lookalike search, creator and video details, recent posts,
+  public business email lookup, and audience and fake-follower reports on
+  Instagram, TikTok, YouTube and X (fake-follower checks: not X). Start with
+  search and profile reads. Folder tools (create, rename, delete, add or remove
+  creators, share by link) change the user's hiCreator account and stay
+  disabled unless the host can require exact per-action approval. No tool sends
+  email. Results are provider evidence, never STAR verdicts. See the
+  [setup guide](https://hicreator.ai/skills).
 - **NoxInfluencer Skill + CLI** — use the
   [official external Skill](https://github.com/NoxInfluencer/skills) as an
   optional companion; do not copy it into this 120-skill topology or bundle its
@@ -186,7 +197,7 @@ connector health service, or readiness certificate. Do not store OAuth tokens,
 API keys, cookies, raw contact details, or other secrets in it.
 
 ```yaml
-provider: upfluence | noxinfluencer | scrumball
+provider: upfluence | noxinfluencer | scrumball | hicreator
 auth_state: not-configured | authenticated-live | failed | unknown
 capabilities_observed_at: null # ISO 8601; null until observed after live auth
 schema_observed_at: null       # ISO 8601; null until observed after live auth
@@ -209,6 +220,7 @@ checks when filling the receipt:
 | Upfluence | Re-list the dynamic MCP tools and their input schemas at run time, then perform one non-mutating search/profile/audience/campaign read | Beta/request access, account/role scope, tool drift, quota or result-window limits |
 | NoxInfluencer | Inspect the installed external Skill/CLI's current command schema and quota, then perform one preview or read-only lookup | package/version, account scope, quota, regional/platform coverage, preview support |
 | Scrumball | Verify the authenticated endpoint and response fields, then perform one read-only lookup or record that no such endpoint is available | undocumented or changing shapes, account scope, quota, coverage; no inferred outreach/CRM/payment capability |
+| hiCreator | Re-list the MCP tools and input schemas at run time, then run one search or creator-detail read | API key scope, credit balance, platform coverage (no fake-follower check on X), tool drift |
 
 Receipts are updated by a person or the active run only—never by CI, cron, or
 automatic network probing. Dynamic tools must be re-listed at execution time;
@@ -277,6 +289,7 @@ A skill might say: *"Pull keyword rankings from `~~SEO tool` and cross-reference
 | Vendor (official docs) | Endpoint | Transport | Auth | Default posture |
 |---|---|---|---|---|
 | [Upfluence](https://help.upfluence.co/en/articles/15518509-using-the-upfluence-mcp-server) | `https://mcp.upfluence.co/mcp` | streamable HTTP | OAuth | opt-in reads first; writes require exact host approval |
+| [hiCreator](https://hicreator.ai/skills) | `https://mcp.hicreator.ai/mcp` | streamable HTTP | API key (Bearer) | opt-in reads first; folder writes require exact host approval |
 
 **SEO data** (endpoints verified 2026-05; vendor MCP docs linked + re-checked 2026-07):
 
