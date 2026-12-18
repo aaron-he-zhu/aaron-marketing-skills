@@ -64,6 +64,10 @@
       "type": "http",
       "url": "https://mcp.resend.com"
     },
+    "poptin": {
+      "type": "http",
+      "url": "https://mcp.popt.in/mcp"
+    },
     "firecrawl": {
       "type": "http",
       "url": "https://mcp.firecrawl.dev/v2/mcp"
