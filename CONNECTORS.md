@@ -317,6 +317,8 @@ A skill might say: *"Pull keyword rankings from `~~SEO tool` and cross-reference
 
 **AI search / answer citations (`~~AI monitor` proxy, `~~SEO tool`)**: **Tavily** — official remote MCP at `https://mcp.tavily.com/mcp/` (in `docs/mcp-catalog.json`), also **keyless** (`tavily-search` + `tavily-extract` tools, no auth required; a key lifts the rate limit). The Tier-2/3 twin of the bundled [`scripts/connectors/tavily.py`](scripts/connectors/tavily.py), which adds the local robots pre-flight on extract.
 
+**Search and AI update timeline (`~~SEO tool` adjacent)**: **searchVIU SEO & GEO** — remote MCP at `https://mcp.searchviu.com/mcp` (in `docs/mcp-catalog.json`), **keyless** and read-only. Tools `updates_around_date`, `current_updates`, `search_updates` and `get_update` return Google, Bing and AI-assistant updates since 2003 with dates, rollout status, confirmation and sources. The same data without MCP is the keyless JSON row under Public / keyless above.
+
 **App Store data (`~~app store data`)**: **Appeeky** — remote MCP at `https://mcp.appeeky.com/mcp` (in `docs/mcp-catalog.json`), **commercial (paid, usage-billed)** — an optional Tier-2/3 layer when app research needs more than Apple's documented public endpoints; the keyless bundled [`scripts/connectors/appstore.py`](scripts/connectors/appstore.py) stays the Tier-1 default.
 
 **Third URL-to-markdown fallback**: **Jina Reader** — prepend `https://r.jina.ai/` to any URL (keyless, ~20 RPM; a free key raises to 500+ RPM), official remote MCP at [github.com/jina-ai/MCP](https://github.com/jina-ai/MCP). Overlaps Firecrawl/Tavily, so it is deliberately **not** bundled or wired into skills — use it to spread load when the other two keyless tiers are rate-limited.

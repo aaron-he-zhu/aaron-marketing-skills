@@ -8,62 +8,62 @@
   "contracts": [
     {
       "contract_ref": "references/skill-contracts/narrative-baseline-mapper.json",
-      "contract_sha256": "bc72925841bad6e141d4f8880376d644a10fa02582fefa63bd83129817bbcbdb",
+      "contract_sha256": "f260d737df474cd33a648c5dfd920c5763d846c2fde682e11357976c7ffdc03f",
       "skill": "narrative-baseline-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/category-narrative-mapper.json",
-      "contract_sha256": "6230348bc794453650a18e0082075ca23fa8b23707fe519adcc9119aeab91fd2",
+      "contract_sha256": "9442c011284aef8de07a8bc02af8c6b8077e87104764bd51b1b50d75d6a3a2d4",
       "skill": "category-narrative-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/audience-belief-mapper.json",
-      "contract_sha256": "1d51957e642a70de0b006b851ca3ea040436e308f7c61cc7dc172bb4916d91c7",
+      "contract_sha256": "e98c6e4a9a3440138b0398a4186e146c8f5a66ed02f2da0e9cddc49157b2ed61",
       "skill": "audience-belief-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/positioning-truth-tracer.json",
-      "contract_sha256": "b539ed4be3dab6627894e84226138812129bd6222cbaf2488306b6383759a48f",
+      "contract_sha256": "cf30bc0c021f16a8cc0c48a75459d5a1c595be85ce76252395d829ee9bea4d03",
       "skill": "positioning-truth-tracer"
     },
     {
       "contract_ref": "references/skill-contracts/strategic-narrative-designer.json",
-      "contract_sha256": "42311ed5a54418d67f4a4367626f69a15b46b0fdf534c10daab95803f7ac8f50",
+      "contract_sha256": "7f3dea8ddd5f1ccaefb198fc36c89019e5d8c325c4ec81ddae50cd1161cf9da4",
       "skill": "strategic-narrative-designer"
     },
     {
       "contract_ref": "references/skill-contracts/message-system-architect.json",
-      "contract_sha256": "b76f7b2b276b5a6f99ba6bd60c799b13e0c50dfe11965fed5d4ee173ccc6747a",
+      "contract_sha256": "5a7a9e8bd6cc1261044f8c6c24a05f56796a2372ac8f361a2f0237377f028b0a",
       "skill": "message-system-architect"
     },
     {
       "contract_ref": "references/skill-contracts/brand-language-codifier.json",
-      "contract_sha256": "44d36e0a44affe95b111a8d72f78375b8b02ee19d57e72c3debaab32274161b3",
+      "contract_sha256": "ac8da2ede953bcaffcd4e21471509af344fd916537ed81eeee1e6097a05fcd43",
       "skill": "brand-language-codifier"
     },
     {
       "contract_ref": "references/skill-contracts/story-bank-builder.json",
-      "contract_sha256": "8f27b89abdca09c7811c2e586eb1cf64c43186fe048ac6bdec459ea673488279",
+      "contract_sha256": "712c1289abafbba15123cdb179f6697198416b4a4348ac4f4d32b85784afb8d0",
       "skill": "story-bank-builder"
     },
     {
       "contract_ref": "references/skill-contracts/narrative-cascade-planner.json",
-      "contract_sha256": "b5bbb2a6ceceed439a4611be8f0dbe10ebe501db9891cc2f8e1eb7a6fb5e53e1",
+      "contract_sha256": "82ec80e4c57257e2da3bb747ab4a0bd5cf828d854df67922fea177ec6dc7c0e2",
       "skill": "narrative-cascade-planner"
     },
     {
       "contract_ref": "references/skill-contracts/pitch-narrative-builder.json",
-      "contract_sha256": "bf1d0661b690cec3fda2594bed7a085fbed105ffd3d63885b512973926afa6cb",
+      "contract_sha256": "f6ca522989d323f7726011703db45195003bac3d390ca4feb602d36dadda1281",
       "skill": "pitch-narrative-builder"
     },
     {
       "contract_ref": "references/skill-contracts/narrative-enablement-kit.json",
-      "contract_sha256": "005ff1aba0f5554561f9aad1d7defd83fe176f6193a3de0fa2967fb3d0860151",
+      "contract_sha256": "aa0671f86767b2caa9ed8fc0c2c91c6de95bdc986915a3769c0dc593749cdcab",
       "skill": "narrative-enablement-kit"
     },
     {
       "contract_ref": "references/skill-contracts/proof-point-packager.json",
-      "contract_sha256": "d297898dcf60f5558cf03f4c6edfe2e1cadfb1191b0b683b0ca714e12f91b5b8",
+      "contract_sha256": "3749815f956cbe41b445f8f1a1adf67826ef8cbcca0c7f18f03556c467b537ae",
       "skill": "proof-point-packager"
     },
     {
@@ -73,57 +73,57 @@
     },
     {
       "contract_ref": "references/skill-contracts/message-test-designer.json",
-      "contract_sha256": "b20579ef0f54a9c8f03324fbf1fc2c5751cff253c6e5caab85b9e36a99ef6d72",
+      "contract_sha256": "78af1d1293fd9ac5f8f806ebb1fa04e498f10d82a63a222f76582d7e372dd611",
       "skill": "message-test-designer"
     },
     {
       "contract_ref": "references/skill-contracts/narrative-resonance-monitor.json",
-      "contract_sha256": "5e27d458e072a2949a8b9a5fec21220be790861d66d12551ee5a0e41f94d95bd",
+      "contract_sha256": "bb93ca8fa3329e1dd049307aaca69a3778f2161087a33649a6d4388c476fb9fb",
       "skill": "narrative-resonance-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/narrative-drift-monitor.json",
-      "contract_sha256": "0fdb21c60df2c56dad8883f0286e641b5e5e6bfba4c359108bf02a3fc2b3f675",
+      "contract_sha256": "f6712c6ef86f2c9983dfea519f43179c06131c31eddb526366261a12b26861f7",
       "skill": "narrative-drift-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/keyword-research.json",
-      "contract_sha256": "c1718cf8f8ae5d78de6b3e84e58b7a574f6b706a310cc5cc285e2b8ee001b57a",
+      "contract_sha256": "2860635103695ce0dd32070df77ed614eed07469bb09f14fb51cf47392eb8ff4",
       "skill": "keyword-research"
     },
     {
       "contract_ref": "references/skill-contracts/competitor-analysis.json",
-      "contract_sha256": "83f2ccd2ec393b70d68c43d5df77718aad7cbc0dd578f07fae876d4dbf641c29",
+      "contract_sha256": "ad1a611a01ec1d64d1ccd322982c170e04e63a569faad894de539f11706a032a",
       "skill": "competitor-analysis"
     },
     {
       "contract_ref": "references/skill-contracts/serp-analysis.json",
-      "contract_sha256": "b95f2bf159f2c8bbc5f9520d09675b68c550618902a3d01a4e47ec7176f1eee3",
+      "contract_sha256": "48e2eb9b923bec19f0721851519bc7f83b978711a41e2498b7919b5b6c278766",
       "skill": "serp-analysis"
     },
     {
       "contract_ref": "references/skill-contracts/content-gap-analysis.json",
-      "contract_sha256": "bb99085b8ff7d144620017b06eb8b2d77d7703dcf27a5586ecd9677401275aad",
+      "contract_sha256": "5c8ddffeab4634d2145d0158b6b50040e4f3a4669b9c05bd2dd46ac78d352d10",
       "skill": "content-gap-analysis"
     },
     {
       "contract_ref": "references/skill-contracts/content-writer.json",
-      "contract_sha256": "73a846ccb2a3a7a8957ca43dc37a7e89938b3c8af903cb91d68688f881ca6abc",
+      "contract_sha256": "29143758b03a2a4136a04eb20c707618236b4232ceb30d4b6461fcb1102cbb00",
       "skill": "content-writer"
     },
     {
       "contract_ref": "references/skill-contracts/geo-content-optimizer.json",
-      "contract_sha256": "f0e521e47d9b34c3fc1d01ed45cf8a6dbbfd8e885c6728a69cd23185cada1c00",
+      "contract_sha256": "853782f027ca9d42cf80dad370032b01a4d1ca62afb803aff6b5eaf8db86ed64",
       "skill": "geo-content-optimizer"
     },
     {
       "contract_ref": "references/skill-contracts/serp-markup-builder.json",
-      "contract_sha256": "a08fba7daf018ac49168935bdc70fe581cbe62ba431daedc986ee15c0a9800b2",
+      "contract_sha256": "d929b592950555769232d12de789cadfe15df73bd90e2dbab4c87064d36c097d",
       "skill": "serp-markup-builder"
     },
     {
       "contract_ref": "references/skill-contracts/page-play-builder.json",
-      "contract_sha256": "c8d2e231e6ac24f2345df0eac5bf4940516c33a64e6cc1c83a246961d418f87b",
+      "contract_sha256": "b6cc7276de4f26c902ac6dd1889fe904f21d7be73d4c2609917c2d2850c3afd9",
       "skill": "page-play-builder"
     },
     {
@@ -133,17 +133,17 @@
     },
     {
       "contract_ref": "references/skill-contracts/technical-seo-checker.json",
-      "contract_sha256": "682290dd5143c394590903a0393ba8271da70f761cef00e13073ddf0e33cc64d",
+      "contract_sha256": "a7019efb9a8679945f38efa075953ec55b3abedeaaf480e2c9d4c0700701d2c7",
       "skill": "technical-seo-checker"
     },
     {
       "contract_ref": "references/skill-contracts/on-page-seo-checker.json",
-      "contract_sha256": "bbb3ae23d69c6c50f7695b7350c9cedde3c2ff73a251f7325941bf3100169114",
+      "contract_sha256": "71c0aeb9866ceeb5d91599265629b267647b6912451676455ba0c573990c359a",
       "skill": "on-page-seo-checker"
     },
     {
       "contract_ref": "references/skill-contracts/site-structure-optimizer.json",
-      "contract_sha256": "f40458d9488b7da1ef920c6320aeb6518e03d7f33f3d89190e4332eca275bf52",
+      "contract_sha256": "5dffd16e377a23ff85a82dd889120fbfe116e4a425ca200f74021e290f327af7",
       "skill": "site-structure-optimizer"
     },
     {
@@ -153,47 +153,47 @@
     },
     {
       "contract_ref": "references/skill-contracts/rank-tracker.json",
-      "contract_sha256": "61a3b08de966d3b4e5f1a334b765890bf8c9235656cd9e188f48351a76f855e4",
+      "contract_sha256": "d44abc34646539c7231931348d7408a45bbb3de7bb42930562984d68f1ab298a",
       "skill": "rank-tracker"
     },
     {
       "contract_ref": "references/skill-contracts/performance-monitor.json",
-      "contract_sha256": "ba9c0ba431a7efedaed6e0913598393582bb526e96d51f17e0f80bd49350ad06",
+      "contract_sha256": "ee392cf87dc6942e1bada127c5b01d4f0bd43972a57ecdcd312118d975cc813e",
       "skill": "performance-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/offsite-signal-analyzer.json",
-      "contract_sha256": "e4e8902964f4075bbdab63a64cbfe777f383d5004f76c41d98f039650eb88aee",
+      "contract_sha256": "efa172efa449463726380a76829b5f155952b9cd0b1c646c825ce1627498e35a",
       "skill": "offsite-signal-analyzer"
     },
     {
       "contract_ref": "references/skill-contracts/channel-portfolio-planner.json",
-      "contract_sha256": "9d6e2175a2fe3c71ee7cd3612fa9ff3c739f1628c76a6c0471ca57a3fc137867",
+      "contract_sha256": "9c87bff9642fe2766754e1d6d87068af5a7a1056321d7d9b0ec7b55abad6e189",
       "skill": "channel-portfolio-planner"
     },
     {
       "contract_ref": "references/skill-contracts/voice-dossier-builder.json",
-      "contract_sha256": "d4252585ae0262c67fe8edb6ca23e0da11e0fbb6548df55a02571452c7e3e85f",
+      "contract_sha256": "6c22c04ea15bb87224c3883619800d0056ffdca371c90e313b2605c484d54571",
       "skill": "voice-dossier-builder"
     },
     {
       "contract_ref": "references/skill-contracts/platform-norm-profiler.json",
-      "contract_sha256": "c9c60489ab102b4aba2a6266fa39737bba4e132ea6834754fd6ce4d969fc430b",
+      "contract_sha256": "c79a646d56a4eebb280137d0ca4a96f7cde56a5d202aca346168adebe688e5d0",
       "skill": "platform-norm-profiler"
     },
     {
       "contract_ref": "references/skill-contracts/participation-warmup-planner.json",
-      "contract_sha256": "b2f3b67f3a8235b866e4e0efa36672cf84b3ec5b09c4078b6ae79e2d48bfef0b",
+      "contract_sha256": "fbb64a35e97ae9be8b3fd4f63149f09d2bd7ac2d3af714210d6d92b5aa9bb774",
       "skill": "participation-warmup-planner"
     },
     {
       "contract_ref": "references/skill-contracts/social-calendar-builder.json",
-      "contract_sha256": "9fc72d15dd588d6bb47571c3fbfa85a0a977ab92eb6bd1646c5f198154747949",
+      "contract_sha256": "c6627ba13bfb8153be44e4d8395a9534ab6e51f845c7ee6043267fc79542e026",
       "skill": "social-calendar-builder"
     },
     {
       "contract_ref": "references/skill-contracts/social-creative-builder.json",
-      "contract_sha256": "314b869cd07c89d937817b3744ed15e48dd10fa8532c8282603629615398574a",
+      "contract_sha256": "abda576d08f15c9a59e33e138d3837acc306a31fd5f1e338473b92ef7b360fea",
       "skill": "social-creative-builder"
     },
     {
@@ -213,12 +213,12 @@
     },
     {
       "contract_ref": "references/skill-contracts/engagement-inbox-manager.json",
-      "contract_sha256": "54f442f6402221e43e1f46d25677718464cfa5f6cf9e4db0706498cd6a1e6789",
+      "contract_sha256": "2d9dda14df2834bcd71b6c1d3a53bbf50fd8feb59d54583ade02b44b5279ffee",
       "skill": "engagement-inbox-manager"
     },
     {
       "contract_ref": "references/skill-contracts/social-selling-planner.json",
-      "contract_sha256": "69351999101a0ac3a6f253997c0ed7f03b1ee865a2d7960a8d13c0892ebef515",
+      "contract_sha256": "9126417a1cc93f1634bfad966cc0be12ec03abf0dcf5a7a370ac2e5f84d971b0",
       "skill": "social-selling-planner"
     },
     {
@@ -228,82 +228,82 @@
     },
     {
       "contract_ref": "references/skill-contracts/social-pulse-monitor.json",
-      "contract_sha256": "68af2706276df8140aafb7cd4a5a9fa98bca27a30ea07ad7e22264c467dcc175",
+      "contract_sha256": "df50f3c3341f891854849d588841c6a8b58dfc384ec9cc1aa445c659b0fdbb58",
       "skill": "social-pulse-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/share-of-voice-tracker.json",
-      "contract_sha256": "c6d7eda42dec616099ab8619d86f40b928630fa3e0a8736127c5f4c73c3c4a40",
+      "contract_sha256": "f0e2cb4240d49b28d1cc934f151d9d0e382b2a5d3f228c8c082c876b46591d24",
       "skill": "share-of-voice-tracker"
     },
     {
       "contract_ref": "references/skill-contracts/dark-social-attributor.json",
-      "contract_sha256": "08d498601d70d4c94c5d2d9f8b60dc8c099671d9dba9974fce5b2eb6983eb2ed",
+      "contract_sha256": "f701efd888859e5e731ab5b48addd1195032772c0d73c40697ebf1edc59824a9",
       "skill": "dark-social-attributor"
     },
     {
       "contract_ref": "references/skill-contracts/social-measurement-loop.json",
-      "contract_sha256": "b57cf66220ee4e20ee8f0bb1196316991892c8788abed63138717f92c2aa0ca7",
+      "contract_sha256": "e075a1a918b08dacb07a9879ab1c8aa971513655505a2297c9821a029dfed08e",
       "skill": "social-measurement-loop"
     },
     {
       "contract_ref": "references/skill-contracts/deliverability-qa.json",
-      "contract_sha256": "11baff7a3d3003e8595a2248fe86f9b568563971210d05809140dea468652c74",
+      "contract_sha256": "10e4ce26cddf11c8c10f74018719254406b41dca2d5522e7adc836baa116147c",
       "skill": "deliverability-qa"
     },
     {
       "contract_ref": "references/skill-contracts/list-segment-builder.json",
-      "contract_sha256": "962eda23361f265d5221bbfe1aaca7a1d5d19e441598d95f037d2b4ef39f9572",
+      "contract_sha256": "c6e2f7eff3918bac9ce859dfd4de849d2281985fe38dca444634a3b17919e781",
       "skill": "list-segment-builder"
     },
     {
       "contract_ref": "references/skill-contracts/list-growth-designer.json",
-      "contract_sha256": "08681ae374272af09c4eb297d3a0595e209d3409f4ed9715dc576d607055fd78",
+      "contract_sha256": "3f794884a838e7126538e9ba9071ba2ec58e56c4a8972377bfc01cad86ff6e77",
       "skill": "list-growth-designer"
     },
     {
       "contract_ref": "references/skill-contracts/list-hygiene-monitor.json",
-      "contract_sha256": "7ec41c5e823a905908d92dd333b31896e97dd7c99b6107a09aced134cc575ed3",
+      "contract_sha256": "5a49a382511ded80bdf67f91062eff4faa8b171edefea7a13f1a00d800b7c732",
       "skill": "list-hygiene-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/email-creative-builder.json",
-      "contract_sha256": "4aaac93cb91c5d64c19f58f0e988cefc2837520435fd9a5c75e8dabf1ca6fe49",
+      "contract_sha256": "fe4eb431a20664243c40b76749e629c5ed683c53239fdf6f93d045040aa42864",
       "skill": "email-creative-builder"
     },
     {
       "contract_ref": "references/skill-contracts/subject-line-lab.json",
-      "contract_sha256": "5569f30bea225a2b13c78df88a82ce493802d088b7a8232b67fa4e3db76350a4",
+      "contract_sha256": "9d29ce3427b35ce967efb2db011f00ae7c83d3ee6ed06a3542d07f245e977916",
       "skill": "subject-line-lab"
     },
     {
       "contract_ref": "references/skill-contracts/email-render-builder.json",
-      "contract_sha256": "6d30ea6d00958fc9a85b4a60b83e711f863b2240e4018756833561afb5d4cd32",
+      "contract_sha256": "7e20b5314af4c46d3a577c5c0558c1cbb77d98d3a0c8e0328b8ff40c34a5f16b",
       "skill": "email-render-builder"
     },
     {
       "contract_ref": "references/skill-contracts/dynamic-content-personalizer.json",
-      "contract_sha256": "baaa0d3e5880589975e75079ad07c1247705a33a687893e7f2b85266b107d6f9",
+      "contract_sha256": "88a4d989d9c8159e40a632d4d5fe5be546eb7ae3bb9bb06baeb2520b03de59f2",
       "skill": "dynamic-content-personalizer"
     },
     {
       "contract_ref": "references/skill-contracts/email-sequence-designer.json",
-      "contract_sha256": "cf4ed886a8b5946a2584d707c9f605d80dba9e90a4e17bcc3a55349a42b8a20f",
+      "contract_sha256": "58d93ab620c76023a086caa621e6bf06b2d68e724694f3796f18b0f49af792fd",
       "skill": "email-sequence-designer"
     },
     {
       "contract_ref": "references/skill-contracts/newsletter-monetization-planner.json",
-      "contract_sha256": "332f6ffcffcb91964cdcbb5c4c6b7a66348537102fc706000c0793db5baacc1d",
+      "contract_sha256": "6ba44df7be9c6b56d5fcaed8833973de60fe1dc9f9c57178f0a7df993ea3c73d",
       "skill": "newsletter-monetization-planner"
     },
     {
       "contract_ref": "references/skill-contracts/preference-frequency-manager.json",
-      "contract_sha256": "61109cc7e04abb8c5d23a1f394482cc60be15ed35ded446cdd1865120a010e0d",
+      "contract_sha256": "bf6831d38622fd7f5815c660fe25c05b0d5640577af8383bb696de462477d019",
       "skill": "preference-frequency-manager"
     },
     {
       "contract_ref": "references/skill-contracts/reactivation-specialist.json",
-      "contract_sha256": "3e6971d8475b8539dfa80ebef8525f6267fe62cd3165b4ee66535706777cfd47",
+      "contract_sha256": "8c89510d02fefda2aae97e8abbf6796e13ded3a2bc37fb3612413213db7d73cf",
       "skill": "reactivation-specialist"
     },
     {
@@ -313,57 +313,57 @@
     },
     {
       "contract_ref": "references/skill-contracts/send-experiment-designer.json",
-      "contract_sha256": "8cc2c7d2769565b8c07d68bd8b9834de3a32c53ee35f4cd78799015e62da56fc",
+      "contract_sha256": "9ea231becdd197eeca3dfab2788043e78d28ff821234d40530b98cb2571146ca",
       "skill": "send-experiment-designer"
     },
     {
       "contract_ref": "references/skill-contracts/inbox-placement-monitor.json",
-      "contract_sha256": "1931ba8eb6305b74a80d219b16d8cf3c61b9641e92585e1e47ca91b113a82700",
+      "contract_sha256": "1a9674fc53a51dc5be93c814096948f9134e368a015daab0c0f23994cda4320a",
       "skill": "inbox-placement-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/cold-outbound-sequencer.json",
-      "contract_sha256": "cd068ddb04f198ffdb8b8064b13a277d4d25cb0fe43e2b101ec2b97f329e7958",
+      "contract_sha256": "e8fee1f1aeef1586ead9f163402693e1494e8e1e490b0ac33284be3601afad27",
       "skill": "cold-outbound-sequencer"
     },
     {
       "contract_ref": "references/skill-contracts/campaign-architect.json",
-      "contract_sha256": "9e6e6d27507445eb9d52d5c284b9539f67492c5716244815f4899c5a5a9d2b16",
+      "contract_sha256": "6abb22de7b7b2e5f110bea82e702aa0b3dcac183a6aaff23e66dbbfca93eefdf",
       "skill": "campaign-architect"
     },
     {
       "contract_ref": "references/skill-contracts/audience-segment-builder.json",
-      "contract_sha256": "4e5bdbd3eca16447316fbee5c5ea0c947c239958ccd11969d291963469300382",
+      "contract_sha256": "f2e672645576bacd4fbfa8e7ccde840d799e12ed8a4ef1b41dd085c1deaf0584",
       "skill": "audience-segment-builder"
     },
     {
       "contract_ref": "references/skill-contracts/search-term-miner.json",
-      "contract_sha256": "315676f84bc7af29b208b176389b7950d71d20b71a5eb451b708e76b42b779f5",
+      "contract_sha256": "b6966b61cc04984c96a44d12735b64b08ef80e98a340a4e2df2cc566b0d44129",
       "skill": "search-term-miner"
     },
     {
       "contract_ref": "references/skill-contracts/product-feed-optimizer.json",
-      "contract_sha256": "c6743e8cb71c7a6a94bfbd19e1003c1bc462b8c86acfc7ead2a9bffddb7b87c0",
+      "contract_sha256": "2b73ab378df4c513398dec238c6fa3b424cf0a016f7ab42c4099e8e88669b7be",
       "skill": "product-feed-optimizer"
     },
     {
       "contract_ref": "references/skill-contracts/ad-creative-builder.json",
-      "contract_sha256": "fae585c5b6df12906e2da9d06bea86320e89c1eab28a7fa598856b5d87114638",
+      "contract_sha256": "8185c7bf2f7cab10e2f779d618ef7fe5a682d74307ea212bcc1b4baeeeaaa048",
       "skill": "ad-creative-builder"
     },
     {
       "contract_ref": "references/skill-contracts/ad-test-designer.json",
-      "contract_sha256": "a87dd435a9295da79654ca30b76765172f0b62a37154b559621607ef46e47542",
+      "contract_sha256": "31e003f60ee49eaba069e2884a4639d3c1f362636f6fb27f22ecf51379fe0118",
       "skill": "ad-test-designer"
     },
     {
       "contract_ref": "references/skill-contracts/bid-strategy-planner.json",
-      "contract_sha256": "b3ad77cb946878116c6cbdf8fed9b61b6273055ba7a13e5a1d939736e6c1cd8f",
+      "contract_sha256": "94a46902aa4bfd92c61ac0706b125be62c21b0c561a1635d386a53d7fa70f9bb",
       "skill": "bid-strategy-planner"
     },
     {
       "contract_ref": "references/skill-contracts/landing-experience-checker.json",
-      "contract_sha256": "169941b80e7840fcd3c64994492cac3f4d2c20c4e825a398947ef57190d79d70",
+      "contract_sha256": "e01954b6455c4399b3da876efe0f6f4faa38ef7f80079df906e5031d087295c4",
       "skill": "landing-experience-checker"
     },
     {
@@ -373,82 +373,82 @@
     },
     {
       "contract_ref": "references/skill-contracts/conversion-signal-qa.json",
-      "contract_sha256": "96a097444199e9fe6de359085f10c1ba7dfa2c5a5692e45ff0bdb705e6dae6da",
+      "contract_sha256": "184770e9902b7dcb7760786cf50e6c512042ccc4626168ed63a8c887dc3e7880",
       "skill": "conversion-signal-qa"
     },
     {
       "contract_ref": "references/skill-contracts/placement-exclusion-manager.json",
-      "contract_sha256": "f6f285d76b86a3360cac94861c524ecb8c99ea3b2fd2f525c87c92b33974d840",
+      "contract_sha256": "ca28fd4ccab3251812b971dea993875c0159ab611cf4527b68e8a257be8cc23a",
       "skill": "placement-exclusion-manager"
     },
     {
       "contract_ref": "references/skill-contracts/conversion-value-mapper.json",
-      "contract_sha256": "cc8de5d4195aedc599ed280ff698ab8d9f0214ee0f8d4ef32adff966a413bdab",
+      "contract_sha256": "1b27c13ef97fc6731d165daa9ef7f5879b8bf1d222e300e9c53dbd1f597b0f01",
       "skill": "conversion-value-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/paid-measurement-loop.json",
-      "contract_sha256": "126491a19a7e135cc8f6a0348b40b503e13cbe33b0144a91d65e92da1096fa26",
+      "contract_sha256": "5b5605e46e18595b82cd79274df29c119e64ff0a01e8eb8c69dc45361fcab8ba",
       "skill": "paid-measurement-loop"
     },
     {
       "contract_ref": "references/skill-contracts/attribution-reconciler.json",
-      "contract_sha256": "a497c205a774207037f77f46e06de8f780d448ea62402482f65fc9654a02ef43",
+      "contract_sha256": "3cd194f6592f98e025635989e680c690b183ee85545444eed0da05c6fa1057e4",
       "skill": "attribution-reconciler"
     },
     {
       "contract_ref": "references/skill-contracts/budget-pacing-monitor.json",
-      "contract_sha256": "5861958cd079affbf4e02a01f774d4aea1ad40fde53a05bffb58c52b291f39af",
+      "contract_sha256": "1130283008a8c0ac0642589f6e399ff80f1644f2fa3d1f06844d6bade36a2631",
       "skill": "budget-pacing-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/fatigue-frequency-manager.json",
-      "contract_sha256": "718fdba58f4a398a36cb0427b4eebcfbaf66ec51a8b6e876254ba58cb3dbdb24",
+      "contract_sha256": "950640969fe673fe87bee03f1882f720d91fa40e0e92249232f892241c7a8edf",
       "skill": "fatigue-frequency-manager"
     },
     {
       "contract_ref": "references/skill-contracts/audience-mapper.json",
-      "contract_sha256": "00efc1df13db5774b57fea29d862055d24a9c0ee79228742b85bdee31b57c81c",
+      "contract_sha256": "d62e0498ba84a73654324d076db43dbc2409ad91052326b27ef982d64f408e0f",
       "skill": "audience-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/trend-spotter.json",
-      "contract_sha256": "a086246a6638b027f18497b9e3511a81fb7b11fa94d8cce09cc4a2bd81da06b8",
+      "contract_sha256": "223174ae5d108bbeeaa9e08dc2e10adb1a1d710241017543e6214ec1508b25cd",
       "skill": "trend-spotter"
     },
     {
       "contract_ref": "references/skill-contracts/influencer-discovery.json",
-      "contract_sha256": "1e62cf3891c4039def00105dc0789f9d78fdf6896106e2dc44c559acd853e0ed",
+      "contract_sha256": "6b97ea7e3b612b637ca70f8c9ac6f7683f63d1af8851ed1ed615412aede5bfec",
       "skill": "influencer-discovery"
     },
     {
       "contract_ref": "references/skill-contracts/fit-scorer.json",
-      "contract_sha256": "bbc1d677737809cb0fe51dd26fba19a1e2861584555301da053160a5bb445543",
+      "contract_sha256": "7bf93dffc0f40cd367eeab653f6fbc7e6a9e5fb0b8ebf2ceec4ac3df48f5f2ff",
       "skill": "fit-scorer"
     },
     {
       "contract_ref": "references/skill-contracts/competitor-tracker.json",
-      "contract_sha256": "95c7fa4b04f796b1443bdb133647d03ee94b9239c9b03f968ccbc56d7826eaaf",
+      "contract_sha256": "64de3eee0075a8d1300d7107e67fe9bdb30c6e3979d1e8f60c5587d2474a54e4",
       "skill": "competitor-tracker"
     },
     {
       "contract_ref": "references/skill-contracts/campaign-planner.json",
-      "contract_sha256": "8eb54f07c9001354f9ede48c26a57d3f11b2a99203a87c84aefef79bb48b1444",
+      "contract_sha256": "2a67723819241c12cee6d40a09326bac7d20cb094fc62fefb9ea2b50d1da26e6",
       "skill": "campaign-planner"
     },
     {
       "contract_ref": "references/skill-contracts/brief-generator.json",
-      "contract_sha256": "3f259f3c2c7ebdf53d66db808fdd68d50b3f7cd875db6a04bb4a47458907dcf5",
+      "contract_sha256": "f29bb6a1b94ab96a88481824019ca18d9ca8a598c5770bf631a05df43b738692",
       "skill": "brief-generator"
     },
     {
       "contract_ref": "references/skill-contracts/budget-optimizer.json",
-      "contract_sha256": "e87ecc88009a2643c808c5011e59c951deb318e76da28090dd195d8d0b7125fd",
+      "contract_sha256": "eb0f4326b5c08cc10aa5ba647b1e48dfda0c77eb545488e2431db4bf0c18449a",
       "skill": "budget-optimizer"
     },
     {
       "contract_ref": "references/skill-contracts/outreach-manager.json",
-      "contract_sha256": "d07976e9c938f734455bb4411ebee500a9f3706d11ff2f8e639602f167e6d852",
+      "contract_sha256": "cbc3878e402b99a9e84451bd848de0744c60050259bfcbbb171e8041429bb693",
       "skill": "outreach-manager"
     },
     {
@@ -458,52 +458,52 @@
     },
     {
       "contract_ref": "references/skill-contracts/contract-helper.json",
-      "contract_sha256": "2c4897928a056c1c172ec77c36bc5ea7d2c08e5357ffec50161a59e07a49fa28",
+      "contract_sha256": "bb5e346d979e7f932fe06fdd948277be1e18922f4ed77f5d748ac5fd04eff595",
       "skill": "contract-helper"
     },
     {
       "contract_ref": "references/skill-contracts/content-amplifier.json",
-      "contract_sha256": "2b36d78e978160e0db89a4e3291f9790c1effb4ab587d9f93879b5bcb1c1c554",
+      "contract_sha256": "ca361fdbbc0a1cf42cc529914dc9a8eb0cc4274a63c123ff9bda514068e349c6",
       "skill": "content-amplifier"
     },
     {
       "contract_ref": "references/skill-contracts/landing-optimizer.json",
-      "contract_sha256": "a32a22c71d7ba970903f8dac43e05e96b94967485c1d5a6c0e253990e1a6e594",
+      "contract_sha256": "963fbeab118d7ee16fe3963cffd52c30793bea8ceaf24073efd131e2dc9794a0",
       "skill": "landing-optimizer"
     },
     {
       "contract_ref": "references/skill-contracts/performance-analyzer.json",
-      "contract_sha256": "feb42a1a0210f3d8f07a240c243e8282bd3d5cf800d17aa985ce817c5e69e797",
+      "contract_sha256": "08adb50aab982e2b54a03cac45c3359a5cb98b09e318cae4c8a5bc2f9f747cbb",
       "skill": "performance-analyzer"
     },
     {
       "contract_ref": "references/skill-contracts/roi-calculator.json",
-      "contract_sha256": "abe8afdea4da93bc42b70c592ab215edcba7ca2c136493c4e1d49c95dae2d3bb",
+      "contract_sha256": "c6640ea8247d502872538519446387164952120988ac9c0f4b4e4ee14f0fd6fe",
       "skill": "roi-calculator"
     },
     {
       "contract_ref": "references/skill-contracts/report-generator.json",
-      "contract_sha256": "e42bb570e6b4a1afbab49bc6425acf16a754949a1248f0ce72cf066beda5133f",
+      "contract_sha256": "b6409d703de3d4cd76d11483f70c8eff41f69071ca167df1befa61cda43e7b65",
       "skill": "report-generator"
     },
     {
       "contract_ref": "references/skill-contracts/positioning-mapper.json",
-      "contract_sha256": "a799996860dbce74c22c648e65f74f81790c3dd634bbee35ec9c1353733e969b",
+      "contract_sha256": "620d9d04fbd55a0f087b134c1bf8e1fd4b1085f942648b46af2b4f0821818025",
       "skill": "positioning-mapper"
     },
     {
       "contract_ref": "references/skill-contracts/launch-tier-planner.json",
-      "contract_sha256": "f68e00134b5f7481a64627ba11e1bb8bec03f6fb7562e530b6c9e4f0cea1ba6b",
+      "contract_sha256": "a7826d1e7bc987b2a9d18b3df31214284293ae334aae225f5702cf5fbbca36cf",
       "skill": "launch-tier-planner"
     },
     {
       "contract_ref": "references/skill-contracts/launch-window-planner.json",
-      "contract_sha256": "53e25a0b8663a1be6cca34afa6f7f164f854b037e888cad40852b59f32b1024d",
+      "contract_sha256": "307c084777dc4abc22b64a894308cf06d08b61b5b8de22b108dfe8eb161f6876",
       "skill": "launch-window-planner"
     },
     {
       "contract_ref": "references/skill-contracts/early-access-designer.json",
-      "contract_sha256": "1f751092d77f99e86df2948e9884379cb2d71f166e6fb94730acff5af35ab2e8",
+      "contract_sha256": "474a9dc2ab871fc5cdfeac02022ff24784d8f6e2c61c297a526e2df08df21e2a",
       "skill": "early-access-designer"
     },
     {
@@ -513,17 +513,17 @@
     },
     {
       "contract_ref": "references/skill-contracts/launch-asset-packager.json",
-      "contract_sha256": "c2a2a34d40099876c495f9bda48160da0cab9e69f81b4eaaccf76874da02a83e",
+      "contract_sha256": "1eb2513ede82659883e71ad59ecc27ee89a32dde994f42e28757c18053dc0db3",
       "skill": "launch-asset-packager"
     },
     {
       "contract_ref": "references/skill-contracts/pricing-packaging-planner.json",
-      "contract_sha256": "865a9af1c17b19fd42ef01f92798b4e3f4b8af9661ffdc10a0ecf19cabd749c4",
+      "contract_sha256": "3e6577406307b94474b2e447378a9b75a435eec29162f0fec04f0b687b33bcf3",
       "skill": "pricing-packaging-planner"
     },
     {
       "contract_ref": "references/skill-contracts/sales-enablement-kit.json",
-      "contract_sha256": "6d4376e7ab61fb08cbb938edf22ebb392c97b2b26b76f8a9b76f3b4aa5de02da",
+      "contract_sha256": "ec5e73069f401fbe9bdcf4782e1597fc5e3dda025767ca8042b1f841e0f11fa1",
       "skill": "sales-enablement-kit"
     },
     {
@@ -533,37 +533,37 @@
     },
     {
       "contract_ref": "references/skill-contracts/launch-day-conductor.json",
-      "contract_sha256": "a170126ab3f13cf001a5a5ea8a4792bfe7617f93db90a011896ecf3a48a9d2ad",
+      "contract_sha256": "d8343cafba826d2cb17a4d9a97569d7b6bac2b67acdf5c2cb01f09ef76d523f7",
       "skill": "launch-day-conductor"
     },
     {
       "contract_ref": "references/skill-contracts/community-launch-runner.json",
-      "contract_sha256": "5e93af52c203fea2120dd74fbebca62b6f3a57fcab3bebe5a6805acb017a36fb",
+      "contract_sha256": "85f43a0404336be8427a3af7bf169b5bd34a35ac7e4b7f3a1d5252f52e8444f4",
       "skill": "community-launch-runner"
     },
     {
       "contract_ref": "references/skill-contracts/press-media-relations.json",
-      "contract_sha256": "9c48a468825bc0036ddc7eb075e39e0f30234c70fe9bfd2ec4a916401f62557d",
+      "contract_sha256": "6a0dd5de823ceabf0604e92a98f7e42103c984f780c013ae48f6230663b9ad50",
       "skill": "press-media-relations"
     },
     {
       "contract_ref": "references/skill-contracts/launch-monitor.json",
-      "contract_sha256": "172332bd9f96366e1d2b4cfd5e352e0aabfec1e4911079274e752760a9ac1310",
+      "contract_sha256": "69129f38cea44994e38637f9b2ba80819a97e35b26592231d7619725058a8fd9",
       "skill": "launch-monitor"
     },
     {
       "contract_ref": "references/skill-contracts/launch-feedback-synthesizer.json",
-      "contract_sha256": "b652833de8f423667f48cbb18b1cc6f79e69b81cf7712dcef5ae94655ea200a1",
+      "contract_sha256": "6daa5cdce11b3c756f3288858af5903ad8275f903655d814112eb39d1b1f65e8",
       "skill": "launch-feedback-synthesizer"
     },
     {
       "contract_ref": "references/skill-contracts/launch-retro-analyzer.json",
-      "contract_sha256": "49d3dd070818af6cb500f0d2f2eeb9a815e6a8e2688a6e48137872b92b2fc661",
+      "contract_sha256": "e5aebfee7d67bd2759e0caf04c99a8c9614397681c09f3825760da118fbc35be",
       "skill": "launch-retro-analyzer"
     },
     {
       "contract_ref": "references/skill-contracts/momentum-planner.json",
-      "contract_sha256": "a18dc42eb5e4788dc5ecd7e3abd97ec677c869c6b723519af2980120d5ea4e8b",
+      "contract_sha256": "7c8c9de554811a4b403c6c76fd4fd5678e25021030ebe9f9a83d2973b9ba24c9",
       "skill": "momentum-planner"
     },
     {

@@ -72,6 +72,10 @@
       "type": "http",
       "url": "https://mcp.tavily.com/mcp/"
     },
+    "searchviu-seo-geo": {
+      "type": "http",
+      "url": "https://mcp.searchviu.com/mcp"
+    },
     "appeeky": {
       "type": "http",
       "url": "https://mcp.appeeky.com/mcp"
