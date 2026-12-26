@@ -657,22 +657,29 @@ def _bounded_gzip(content):
     ):
         raise ReleaseAssetError("release archive gzip header is not canonical")
     decompressor = zlib.decompressobj(16 + zlib.MAX_WBITS)
+    source = memoryview(content)
+    chunk_size = max(1024, len(source) // 32)
+    expanded = BytesIO()
     try:
-        expanded = decompressor.decompress(content, MAX_RELEASE_TAR_BYTES + 1)
-        if decompressor.unconsumed_tail or len(expanded) > MAX_RELEASE_TAR_BYTES:
-            raise ReleaseAssetError("release archive expands beyond its hard limit")
-        expanded += decompressor.flush(
-            MAX_RELEASE_TAR_BYTES + 1 - len(expanded)
-        )
+        for offset in range(0, len(source), chunk_size):
+            remaining = MAX_RELEASE_TAR_BYTES - expanded.tell()
+            chunk = source[offset : offset + chunk_size]
+            written = expanded.write(decompressor.decompress(chunk, remaining + 1))
+            if decompressor.unconsumed_tail or written > remaining:
+                raise ReleaseAssetError("release archive expands beyond its hard limit")
+            if decompressor.eof:
+                break
+        expanded.write(decompressor.flush())
     except zlib.error as exc:
         raise ReleaseAssetError("release archive gzip is invalid: %s" % exc) from exc
     if (
-        len(expanded) > MAX_RELEASE_TAR_BYTES
+        expanded.tell() > MAX_RELEASE_TAR_BYTES
         or not decompressor.eof
         or decompressor.unused_data
+        or offset + chunk_size < len(source)
     ):
         raise ReleaseAssetError("release archive gzip stream is not singular and bounded")
-    return expanded
+    return expanded.getvalue()
 
 
 def _write_new(path, content, mode=0o644):
