@@ -13,6 +13,7 @@ Consumed by community-launch-runner step 2. Every rules note below is a snapshot
 | dev.to / Hashnode | developers | technical write-up ("how we built X") with the launch as context | article-first, not ad-first; disclosure of affiliation expected — check each site's content policy | global |
 | Lobsters | systems/PL-leaning developers | story submission with `show` tag where applicable | invite-based community with strict self-promotion norms; read the about/rules page before submitting | global |
 | BetaList / pre-launch lists | early adopters | pre-launch or launch listing via the site's form | eligibility windows (pre-launch vs launched) differ per site — check each submission page | global |
+| [RankInPublic](https://rankinpublic.xyz) | indie founders, builders, SaaS early adopters | keyless Agent API (`POST https://rankinpublic.xyz/api/agent/submit`, `/llms.txt`) or web submit — instant live listing | free listing (no login or API key needed); free dofollow backlink upgrade via homepage badge or social post (`POST /api/agent/verify-badge`), DR 55 | global |
 
 ## Directory waves (Estimated pattern)
 
