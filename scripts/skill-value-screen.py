@@ -191,10 +191,66 @@ def run_codex(pilot, plan, args):
     return output
 
 
+def load_api_adapter():
+    path=ROOT/'scripts/adapters/skill-value-api.py'
+    spec=importlib.util.spec_from_file_location('skill_value_api',path)
+    module=importlib.util.module_from_spec(spec); sys.modules[spec.name]=module
+    spec.loader.exec_module(module)
+    return module, digest(path.read_bytes())
+
+
+def run_api(pilot, plan, args):
+    adapter, adapter_hash=load_api_adapter()
+    config=adapter.parameters(args.provider,args.model,args.max_output_tokens)
+    if not 1 <= args.max_calls <= 72 or len(plan)>args.max_calls:
+        raise ValueError('explicit call budget too low for complete matched plan')
+    if not 15 <= args.timeout <= 600:
+        raise ValueError('invalid timeout')
+    cases={c['id']:c for c in pilot['cases']}
+    output=private_output(args.out)
+    actual=None
+    # Check only presence before creating output. Never print, store or copy keys.
+    import os
+    if not os.environ.get(adapter.PROVIDERS[args.provider]):
+        raise ValueError('configure the provider credential securely in the execution environment')
+    with output.open('x',encoding='utf-8') as f:
+        for row in plan:
+            start=time.monotonic()
+            entry={k:v for k,v in row.items() if k!='prompt'}
+            entry.update({'harness':'stateless-'+config['api'],'provider':args.provider,
+                          'adapter_sha256':adapter_hash,'request_config_sha256':digest(config),
+                          'status':'unavailable','case_provenance':'synthetic','reported_cost':None,
+                          'reported_tokens':None})
+            try:
+                result=adapter.call(args.provider,args.model,row['prompt'],args.max_output_tokens,args.timeout)
+                if actual is not None and result['actual_model'] != actual:
+                    raise adapter.ApiError('actual model changed within matched run')
+                actual=result['actual_model']
+                entry['actual_model']=actual
+                entry['reported_tokens']=result['reported_tokens']
+                raw=result['text']
+                # A syntactically invalid candidate is an observed invalid
+                # result, not a host failure and not a retry opportunity.
+                try: candidate=json.loads(raw)
+                except (ValueError,TypeError): candidate=raw
+                measured=score(cases[row['case_id']],candidate)
+                entry.update({'status':measured['status'],'candidate':candidate,'score':measured,
+                              'candidate_sha256':digest(candidate),'response_sha256':digest(raw.encode())})
+            except adapter.ApiError as e:
+                entry['failure']=str(e)
+            except Exception as e:
+                entry['failure']=type(e).__name__
+            entry['elapsed_ms']=round((time.monotonic()-start)*1000)
+            f.write(json.dumps(entry,ensure_ascii=False)+'\n'); f.flush()
+            print(f"{row['trial_id']} {entry['status']}",file=sys.stderr,flush=True)
+            if entry['status']=='unavailable':break
+    return output
+
+
 def report(pilot, plan, result_path):
     expected={row['trial_id']:row for row in plan}
     cases={case['id']:case for case in pilot['cases']}
-    found={}; counts={arm:Counter() for arm in ARMS}; harnesses=set()
+    found={}; counts={arm:Counter() for arm in ARMS}; harnesses=set(); actual_models=set()
     with Path(result_path).open(encoding='utf-8') as f:
         for line in f:
             r=json.loads(line); trial=r['trial_id']
@@ -203,10 +259,22 @@ def report(pilot, plan, result_path):
             row=expected[trial]
             if any(r.get(k)!=row[k] for k in ('model','arm','repeat','case_sha256','public_packet_sha256','prompt_sha256','source_bindings')):
                 raise ValueError('result provenance mismatch')
-            if r.get('case_provenance')!='synthetic' or not isinstance(r.get('harness'),str) or not isinstance(r.get('binary_sha256'),str):
+            if r.get('case_provenance')!='synthetic' or not isinstance(r.get('harness'),str):
                 raise ValueError('missing execution provenance')
-            harnesses.add((r['harness'],r['binary_sha256']))
-            if len(harnesses)>1: raise ValueError('unmatched harnesses')
+            if r.get('provider'):
+                if (r['provider'] not in ('openai','anthropic','gemini') or
+                    not all(isinstance(r.get(k),str) and re.fullmatch(r'[0-9a-f]{64}',r[k]) for k in ('adapter_sha256','request_config_sha256'))):
+                    raise ValueError('missing API provenance')
+                harnesses.add((r['harness'],r['provider'],r['adapter_sha256'],r['request_config_sha256']))
+                if 'candidate' in r:
+                    if not isinstance(r.get('actual_model'),str) or not r['actual_model']:
+                        raise ValueError('missing actual model identity')
+                    actual_models.add(r['actual_model'])
+            else:
+                if not isinstance(r.get('binary_sha256'),str) or not re.fullmatch(r'[0-9a-f]{64}',r['binary_sha256']):
+                    raise ValueError('missing Codex provenance')
+                harnesses.add((r['harness'],r['binary_sha256']))
+            if len(harnesses)>1 or len(actual_models)>1: raise ValueError('unmatched harness or actual model')
             if 'candidate' in r and r.get('candidate_sha256')!=digest(r['candidate']):
                 raise ValueError('candidate digest mismatch')
             found[trial]=r
@@ -215,18 +283,44 @@ def report(pilot, plan, result_path):
     for trial,row in expected.items():
         if trial not in found:
             counts[row['arm']]['missing']+=1
+    paired={arm:Counter() for arm in ('current','minimal')}
+    groups={}
+    for trial,row in expected.items():
+        if trial not in found or 'candidate' not in found[trial]: continue
+        result=score(cases[row['case_id']],found[trial]['candidate'])['status']
+        groups.setdefault((row['case_id'],row['repeat']),{})[row['arm']]=(result=='structured-pass')
+    for group in groups.values():
+        if set(group)!=set(ARMS):continue
+        for arm in paired:
+            delta=int(group[arm])-int(group['no-skill'])
+            paired[arm][{1:'wins',0:'ties',-1:'losses'}[delta]]+=1
+    measured={}
+    for arm in ARMS:
+        records=[r for r in found.values() if r['arm']==arm and 'candidate' in r]
+        measured[arm]={'observed_candidates':len(records)}
+        for key in ('input','output','total'):
+            values=[r.get('reported_tokens') for r in records]
+            measured[arm]['reported_'+key+'_tokens']=sum(v[key] for v in values) if records and all(isinstance(v,dict) and isinstance(v.get(key),int) and v[key]>=0 for v in values) else None
+        elapsed=[r.get('elapsed_ms') for r in records]
+        measured[arm]['total_elapsed_ms']=sum(elapsed) if records and all(isinstance(v,int) and v>=0 for v in elapsed) else None
     return {'classification':'screening-only','case_provenance':'synthetic','expected':len(expected),'observed':len(found),
+            'actual_models':sorted(actual_models),'matched_structured_vs_no_skill':{k:dict(v) for k,v in paired.items()},
+            'observed_measurement':measured,
             'counts':{k:dict(v) for k,v in counts.items()},'review_required':True,'retirement_allowed':False,
             'note':'Structured outcomes only; separate blinded artifact review, matched real evidence, cost and noninferiority required.'}
 
 
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='mode',required=True)
-    for name in ('plan','run-codex','report'):
+    for name in ('plan','run-codex','run-api','report'):
         s=sub.add_parser(name); s.add_argument('--model',required=True);s.add_argument('--case');
-        if name in ('plan','run-codex'): s.add_argument('--out',required=True)
+        if name in ('plan','run-codex','run-api'): s.add_argument('--out',required=True)
         if name=='run-codex':
             s.add_argument('--codex-bin',required=True);s.add_argument('--codex-sha256',required=True);s.add_argument('--timeout',type=int,default=180)
+        if name=='run-api':
+            s.add_argument('--provider',choices=['openai','anthropic','gemini'],required=True)
+            s.add_argument('--max-calls',type=int,default=6);s.add_argument('--timeout',type=int,default=180)
+            s.add_argument('--max-output-tokens',type=int,default=4096)
         if name=='report':s.add_argument('--results',required=True)
     args=p.parse_args(argv); pilot=load_pilot(); plan=make_plan(pilot,args.model,args.case)
     if args.mode=='plan':
@@ -235,6 +329,8 @@ def main(argv=None):
         if not re.fullmatch(r'[0-9a-f]{64}',args.codex_sha256) or not Path(args.codex_bin).is_absolute() or not 15<=args.timeout<=600:
             raise ValueError('explicit trusted binary digest and bounded timeout required')
         run_codex(pilot,plan,args)
+    elif args.mode=='run-api':
+        run_api(pilot,plan,args)
     else: print(json.dumps(report(pilot,plan,args.results),indent=2))
     return 0
 
