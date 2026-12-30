@@ -186,6 +186,70 @@ class MemoryPrivacyTests(unittest.TestCase):
             }
             self.module.preflight_hook_input(root, mcp)
 
+    def test_shell_paths_outside_the_project_root_are_allowed(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            for command in (
+                "ls ~/.claude/projects/example/memory/",
+                "cat /srv/other/memory/notes.md | head -5",
+                "grep -rn hook '/srv/other/memory/' && ls src",
+                "tool --input=/srv/other/memory/notes.md",
+                "cat %s-other/memory/notes.md" % root,
+            ):
+                with self.subTest(command=command):
+                    self.module.preflight_hook_input(
+                        root, {"tool_name": "Bash", "tool_input": {"command": command}}
+                    )
+
+    def test_shell_paths_that_may_reach_project_memory_stay_denied(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            root.mkdir()
+            commands = [
+                "cat /srv/other/memory/a.md > memory/a.md",
+                "cat /srv/other/memory/a.md > %s/memory/a.md" % root,
+                "cat /srv/other/memory/../../../%s/memory/a.md" % root,
+                "cat %s/memory/a.md" % str(root).upper(),
+                "cat /srv/memory/a.md; d=memory; cat $d/a.md",
+                "cd /srv/other && cat memory/a.md",
+                'cat "$ROOT"/memory/a.md',
+                "cat $(pwd)/memory/a.md",
+                "cat `pwd`/memory/a.md",
+                "bash -c '/bin/cat %s/memory/a.md'" % root,
+                "HOME=%s; cat ~/memory/a.md" % root,
+                "python3 - <<'PY'\nopen(root + \"/memory/a.md\")\nPY",
+                "cat '/srv/other/memory/a.md",
+            ]
+            for command in commands:
+                with self.subTest(command=command), self.assertRaisesRegex(
+                    self.module.PrivacyError, "opaque shell/MCP"
+                ):
+                    self.module.preflight_hook_input(
+                        root, {"tool_name": "Bash", "tool_input": {"command": command}}
+                    )
+            code = {
+                "tool_name": "mcp__runner__execute",
+                "tool_input": {"code": 'open(root + "/memory/a.md")'},
+            }
+            with self.assertRaisesRegex(self.module.PrivacyError, "opaque shell/MCP"):
+                self.module.preflight_hook_input(root, code)
+
+    def test_shell_path_through_outside_alias_into_memory_is_denied(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory) / "project"
+            (root / "memory").mkdir(parents=True)
+            alias = Path(directory) / "memory"
+            try:
+                alias.symlink_to(root / "memory", target_is_directory=True)
+            except (OSError, NotImplementedError) as exc:
+                self.skipTest("symlinks unavailable: %s" % exc)
+            payload = {
+                "tool_name": "Bash", "tool_input": {"command": "cat %s/hot-cache.md" % alias},
+            }
+            with self.assertRaisesRegex(self.module.PrivacyError, "opaque shell/MCP"):
+                self.module.preflight_hook_input(root, payload)
+
     def test_case_variant_and_symlink_alias_to_memory_are_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

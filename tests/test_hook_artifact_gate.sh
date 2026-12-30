@@ -390,6 +390,7 @@ assert_deny "unignored host memory write is denied before Write" "$(pre_path Wri
 assert_pass "non-memory Write remains available" "$(pre_path Write README.md)"
 assert_deny "Bash command naming unignored memory is denied" "$(pre_command 'printf x > memory/hot-cache.md')"
 assert_deny "Bash variable resolving to unignored memory is denied" "$(pre_command 'd=memory; printf x > "$d/hot-cache.md"')"
+assert_pass "Bash command naming memory outside the project passes" "$(pre_command 'ls /srv/other/memory/')"
 assert_deny "MCP destination in unignored memory is denied" "$(pre_mcp memory/events/secret.ndjson)"
 
 mkdir -p "$PRIV/memory"
