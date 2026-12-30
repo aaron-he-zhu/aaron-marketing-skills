@@ -139,6 +139,9 @@ jobs:
             tests.test_runtime_controller
           bash tests/test_hook_artifact_gate.sh
 
+      - name: Stable public identities and skill-value screen (offline)
+        run: python3 -m unittest tests.test_v3_compatibility tests.test_skill_value_screen
+
       - name: Fixed safety semantic plan
         run: |
           set -euo pipefail

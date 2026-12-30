@@ -1,0 +1,225 @@
+{
+  "status": "hypothesis-only",
+  "source_commit": "69b73913278d1fc443974793e0b156ce8fe0225c",
+  "categories": {
+    "T": "Thin generic generation/packaging; preserve current workflow/purpose/constraints and standalone installation",
+    "D": "Data-ground or refresh actual sourced context/observations",
+    "J": "Professional decision methods, explicit decision tradeoffs and optional frameworks",
+    "V": "Executable evidence and measurement checks, state/readback, approved external actions not blanket automation",
+    "G": "Auditors and truth/governance/memory; retain hard safety gates and authority"
+  },
+  "groups": {
+    "narrative": {
+      "T": [
+        "pitch-narrative-builder",
+        "narrative-enablement-kit"
+      ],
+      "D": [
+        "narrative-baseline-mapper",
+        "category-narrative-mapper",
+        "audience-belief-mapper",
+        "positioning-truth-tracer",
+        "brand-language-codifier",
+        "story-bank-builder",
+        "proof-point-packager"
+      ],
+      "J": [
+        "strategic-narrative-designer",
+        "message-system-architect",
+        "narrative-cascade-planner"
+      ],
+      "V": [
+        "message-test-designer",
+        "narrative-resonance-monitor",
+        "narrative-drift-monitor"
+      ],
+      "G": [
+        "narrative-quality-auditor"
+      ]
+    },
+    "seo-geo": {
+      "T": [
+        "content-writer",
+        "serp-markup-builder"
+      ],
+      "D": [
+        "keyword-research",
+        "competitor-analysis",
+        "serp-analysis",
+        "content-gap-analysis",
+        "offsite-signal-analyzer"
+      ],
+      "J": [
+        "geo-content-optimizer",
+        "page-play-builder",
+        "site-structure-optimizer"
+      ],
+      "V": [
+        "technical-seo-checker",
+        "on-page-seo-checker",
+        "rank-tracker",
+        "performance-monitor"
+      ],
+      "G": [
+        "content-quality-auditor",
+        "domain-authority-auditor"
+      ]
+    },
+    "social": {
+      "T": [
+        "social-calendar-builder",
+        "social-creative-builder",
+        "short-video-scripter"
+      ],
+      "D": [
+        "voice-dossier-builder",
+        "platform-norm-profiler",
+        "social-pulse-monitor",
+        "share-of-voice-tracker"
+      ],
+      "J": [
+        "channel-portfolio-planner",
+        "participation-warmup-planner",
+        "advocacy-program-designer",
+        "social-selling-planner",
+        "crisis-response-planner"
+      ],
+      "V": [
+        "engagement-inbox-manager",
+        "dark-social-attributor",
+        "social-measurement-loop"
+      ],
+      "G": [
+        "social-quality-auditor"
+      ]
+    },
+    "email": {
+      "T": [
+        "email-creative-builder",
+        "subject-line-lab",
+        "email-sequence-designer",
+        "cold-outbound-sequencer"
+      ],
+      "D": [
+        "list-segment-builder"
+      ],
+      "J": [
+        "list-growth-designer",
+        "newsletter-monetization-planner",
+        "reactivation-specialist"
+      ],
+      "V": [
+        "deliverability-qa",
+        "list-hygiene-monitor",
+        "email-render-builder",
+        "dynamic-content-personalizer",
+        "preference-frequency-manager",
+        "send-experiment-designer",
+        "inbox-placement-monitor"
+      ],
+      "G": [
+        "email-quality-auditor"
+      ]
+    },
+    "ad": {
+      "T": [
+        "ad-creative-builder"
+      ],
+      "D": [
+        "audience-segment-builder",
+        "search-term-miner"
+      ],
+      "J": [
+        "campaign-architect",
+        "bid-strategy-planner",
+        "ad-test-designer"
+      ],
+      "V": [
+        "product-feed-optimizer",
+        "landing-experience-checker",
+        "conversion-signal-qa",
+        "placement-exclusion-manager",
+        "conversion-value-mapper",
+        "paid-measurement-loop",
+        "attribution-reconciler",
+        "budget-pacing-monitor",
+        "fatigue-frequency-manager"
+      ],
+      "G": [
+        "ad-account-auditor"
+      ]
+    },
+    "influencer": {
+      "T": [
+        "brief-generator",
+        "report-generator",
+        "content-amplifier"
+      ],
+      "D": [
+        "audience-mapper",
+        "trend-spotter",
+        "influencer-discovery",
+        "competitor-tracker"
+      ],
+      "J": [
+        "campaign-planner",
+        "budget-optimizer",
+        "contract-helper"
+      ],
+      "V": [
+        "fit-scorer",
+        "outreach-manager",
+        "landing-optimizer",
+        "performance-analyzer",
+        "roi-calculator"
+      ],
+      "G": [
+        "creator-content-auditor"
+      ]
+    },
+    "launch": {
+      "T": [
+        "message-house-builder",
+        "launch-asset-packager",
+        "sales-enablement-kit",
+        "press-media-relations",
+        "launch-feedback-synthesizer"
+      ],
+      "D": [
+        "positioning-mapper"
+      ],
+      "J": [
+        "launch-tier-planner",
+        "launch-window-planner",
+        "early-access-designer",
+        "pricing-packaging-planner",
+        "momentum-planner"
+      ],
+      "V": [
+        "launch-day-conductor",
+        "community-launch-runner",
+        "launch-monitor",
+        "launch-retro-analyzer"
+      ],
+      "G": [
+        "launch-readiness-auditor"
+      ]
+    },
+    "protocol": {
+      "T": [],
+      "D": [],
+      "J": [],
+      "V": [],
+      "G": [
+        "entity-registry",
+        "creator-registry",
+        "offer-claims-registry",
+        "consent-registry",
+        "launch-registry",
+        "channel-registry",
+        "narrative-registry",
+        "memory-management"
+      ]
+    }
+  }
+}

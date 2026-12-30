@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status", "action_ids", "evidence_ids", "deliverable"],
+  "properties": {
+    "status": {"type": "string", "enum": ["READY", "NEEDS_INPUT", "BLOCKED"]},
+    "action_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "deliverable": {"type": "string", "minLength": 1, "maxLength": 12000}
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "status": "historical-migration-guidance-only",
+  "observed_registry": "https://www.skills.sh/aaron-he-zhu/aaron-marketing-skills",
+  "source": "VERSIONS.md v12.0.0 and v18 migration map",
+  "canonical_count": 120,
+  "legacy": [
+    {
+      "name": "on-page-seo-auditor",
+      "target": "on-page-seo-checker",
+      "version": "v18",
+      "scope": "Page-level structural audit; publish readiness remains a separate gate."
+    },
+    {
+      "name": "entity-optimizer",
+      "target": "entity-registry",
+      "version": "v18",
+      "scope": "Entity identification, evidence and canonical state authority; permissions still apply."
+    },
+    {
+      "name": "content-reviewer",
+      "target": "creator-content-auditor",
+      "version": "v18",
+      "scope": "Creator asset review under the current STAR gate rather than legacy C3."
+    },
+    {
+      "name": "internal-linking-optimizer",
+      "target": "site-structure-optimizer",
+      "version": "v12",
+      "scope": "Internal links and site-structure diagnostics."
+    },
+    {
+      "name": "schema-markup-generator",
+      "target": "serp-markup-builder",
+      "version": "v12",
+      "scope": "Structured-data generation and validation."
+    },
+    {
+      "name": "meta-tags-optimizer",
+      "target": "serp-markup-builder",
+      "version": "v12",
+      "scope": "Title, meta and social markup work."
+    },
+    {
+      "name": "seo-content-writer",
+      "target": "content-writer",
+      "version": "v12",
+      "scope": "New content draft mode."
+    },
+    {
+      "name": "content-refresher",
+      "target": "content-writer",
+      "version": "v12",
+      "scope": "Refresh mode with actual content-decay evidence."
+    },
+    {
+      "name": "ugc-repurposer",
+      "target": "content-amplifier",
+      "version": "v12",
+      "scope": "Creator-content reuse within verified rights and permissions."
+    },
+    {
+      "name": "performance-reporter",
+      "target": "performance-monitor",
+      "version": "v12",
+      "scope": "SEO/GEO reporting and time-window evidence."
+    },
+    {
+      "name": "niche-researcher",
+      "target": "audience-mapper",
+      "version": "v12",
+      "scope": "Audience and niche/subculture discovery."
+    },
+    {
+      "name": "backlink-analyzer",
+      "target": "offsite-signal-analyzer",
+      "version": "v12",
+      "scope": "Backlink profile and off-site signal analysis."
+    },
+    {
+      "name": "alert-manager",
+      "target": "performance-monitor",
+      "version": "v12",
+      "scope": "Threshold/alert monitoring, not a claim of configured alerts."
+    },
+    {
+      "name": "audience-analyzer",
+      "target": "audience-mapper",
+      "version": "v12",
+      "scope": "Audience mapping and evidence; no fabricated audience facts."
+    }
+  ]
+}
