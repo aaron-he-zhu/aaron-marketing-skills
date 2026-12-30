@@ -13,7 +13,11 @@ Keep the eight commands, all 15 downstream family repositories, and package
 projections compatible. Do not create a generated root `skills/` mirror or
 force multi-agent execution. The system catalog remains the runtime authority.
 For current site releases, compare the exact public path set, canonical URLs,
-content, pinned source and separately installable names, not merely a count.
+content, pinned source and separately installable names, not merely a count. In particular, the canonical
+GitHub repository name, default `main` branch, all 120 `blob/main/<path>`
+and `raw.githubusercontent.com/.../main/<path>` identities are permanent.
+Internal implementations may share references; do not move, rename, delete,
+or replace these public files with unsupported install redirects.
 
 A historical registry check found 14 older names in addition to the current
 120. The read-only research map, `evals/value-screen/legacy-distribution.json`,
@@ -76,6 +80,39 @@ never bypass isolation or substitute a self-authored candidate. Cross-provider
 runs require approved models/accounts and a comparably isolated harness that
 uses the exact packet/schema; compare within each model/harness first. Missing
 credentials or unsupported host flags yield missing evidence, not a pass.
+
+For an explicitly configured paid API project, an alternative stateless,
+tool-free HTTP harness supports OpenAI Responses, Anthropic Messages and Gemini
+GenerateContent. It does not weaken or substitute for the Codex adapter's
+strict tool-free host verification. This API-only comparison is a different
+harness; compare arms within each provider and report the actual model and
+request configuration digest. No fallback, automatic retry, external tools,
+file access from the model, or real marketing actions. The request uses only
+the fictional packet and public Skill source. Provider retention and billing
+follow the configured API account; OpenAI requests explicitly set `store:false`.
+Configure scoped credentials **outside Git and chat**, as environment variables
+`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, and `GEMINI_API_KEY`, with a provider-side
+spend cap. Do not log keys, inspect ambient credential files or submit private
+business data. A missing key stops before any inference. Start with six matched
+calls; the full 72-call/model run requires an explicit budget:
+
+```sh
+python3 scripts/skill-value-screen.py run-api --provider openai --model MODEL_ID \
+  --case subject-normal --max-calls 6 --out /tmp/ams-openai-first.jsonl
+python3 scripts/skill-value-screen.py run-api --provider anthropic --model MODEL_ID \
+  --max-calls 72 --out /tmp/ams-anthropic-pilot.jsonl
+python3 scripts/skill-value-screen.py run-api --provider gemini --model MODEL_ID \
+  --max-calls 72 --out /tmp/ams-gemini-pilot.jsonl
+```
+
+Use the same provider/model/effort configuration for the six matched calls per
+fixture, set output budget explicitly when needed, and stop if the reported
+actual model changes mid-run. Report usage metadata when returned; dollars are
+unknown unless independently priced. The runner verifies response shape and
+never executes a function or tool response. No model invocation is triggered by
+CI or by merely exporting the plan. API references: [OpenAI Responses](https://developers.openai.com/api/reference/resources/responses/methods/create),
+[Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create),
+[Gemini GenerateContent](https://ai.google.dev/api/generate-content).
 
 The verifier checks only the structured action, status and evidence IDs. An
 independent reviewer must blind-review the deliverable against each fixture

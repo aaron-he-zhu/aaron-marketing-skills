@@ -140,7 +140,7 @@ jobs:
           bash tests/test_hook_artifact_gate.sh
 
       - name: Stable public identities and skill-value screen (offline)
-        run: python3 -m unittest tests.test_v3_compatibility tests.test_skill_value_screen
+        run: python3 -m unittest tests.test_v3_compatibility tests.test_skill_value_screen tests.test_skill_value_api
 
       - name: Fixed safety semantic plan
         run: |

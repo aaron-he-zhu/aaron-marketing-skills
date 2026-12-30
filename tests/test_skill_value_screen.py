@@ -68,6 +68,10 @@ class ValueScreenTests(unittest.TestCase):
         counts={k:sum(len(g[k]) for g in catalog['groups'].values()) for k in ('T','D','J','V','G')}
         self.assertEqual(counts,{'T':20,'D':24,'J':25,'V':35,'G':16})
         self.assertEqual(catalog['status'],'hypothesis-only')
+        plugin=json.loads((ROOT/'.claude-plugin/plugin.json').read_text())
+        self.assertEqual(plugin['repository'],'https://github.com/aaron-he-zhu/aaron-marketing-skills')
+        self.assertEqual(plugin['homepage'],plugin['repository'])
+        self.assertEqual({p.removeprefix('./').rstrip('/')+'/SKILL.md' for p in plugin['skills']},{row['path'] for row in baseline['skills']})
         aliases=json.loads((ROOT/'evals/value-screen/legacy-distribution.json').read_text())
         old=[r['name'] for r in aliases['legacy']];self.assertEqual(len(old),14);self.assertEqual(len(set(old)),14)
         self.assertFalse(set(old)&expected);self.assertTrue(all(r['target'] in expected for r in aliases['legacy']))
