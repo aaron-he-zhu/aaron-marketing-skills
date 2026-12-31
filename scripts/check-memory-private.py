@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import stat
 import subprocess
 import sys
@@ -39,6 +40,11 @@ MEMORY_PATH_REFERENCE = re.compile(
     r"|(?:^|[\s;&|(])[A-Za-z_][A-Za-z0-9_]*=([\"']?)memory\1(?=[\s;&|)]|$)",
     re.I,
 )
+SHELL_TOOLS = {"Bash", "Monitor"}
+# Constructs that can assemble a path from pieces the tokenizer cannot see:
+# substitutions/subshells, backticks, escapes, heredocs, and HOME changes.
+UNRESOLVABLE_SHELL = re.compile(r"[(`\\]|<<|HOME")
+LITERAL_ABSOLUTE_PATH = re.compile(r"(?:-{0,2}\w[\w-]*=)?(~?/[\w./@%+-]*)")
 
 
 def _has_git_marker(path: Path) -> bool:
@@ -334,6 +340,38 @@ def _path_lands_in_memory(root, raw_path):
     return bool(resolved_relative.parts and resolved_relative.parts[0].casefold() == "memory")
 
 
+def _shell_memory_paths_are_outside(root, command):
+    """True only when every memory path is a literal absolute path outside <root>/memory."""
+    if UNRESOLVABLE_SHELL.search(command):
+        return False
+    lexer = shlex.shlex(command, posix=True, punctuation_chars=True)
+    lexer.whitespace_split = True
+    lexer.commenters = ""
+    try:
+        tokens = list(lexer)
+    except ValueError:
+        return False
+    namespaces = [
+        tuple(part.casefold() for part in (base / "memory").parts)
+        for base in _project_root(root)
+    ]
+    for token in tokens:
+        if "memory" not in token.casefold() or not ("/" in token or "=" in token):
+            continue
+        literal = LITERAL_ABSOLUTE_PATH.fullmatch(token)
+        if literal is None:
+            return False
+        path = os.path.abspath(os.path.expanduser(literal.group(1)))
+        # Case-insensitive filesystems can reach the namespace through a
+        # differently cased spelling of the project root.
+        folded = tuple(part.casefold() for part in Path(path).parts)
+        if any(folded[:len(base)] == base for base in namespaces):
+            return False
+        if _path_lands_in_memory(root, path):
+            return False
+    return True
+
+
 def preflight_hook_input(root, hook_input):
     if not isinstance(hook_input, dict):
         raise PrivacyError("hook input must be a JSON object")
@@ -350,7 +388,13 @@ def preflight_hook_input(root, hook_input):
             require_private_memory_path(root, raw_path)
     else:
         command_values = [value for key, value in leaves if key in COMMAND_KEYS]
-        if any(MEMORY_PATH_REFERENCE.search(value) for value in command_values) or any(
+        if any(
+            MEMORY_PATH_REFERENCE.search(value)
+            and not (
+                tool_name in SHELL_TOOLS and _shell_memory_paths_are_outside(root, value)
+            )
+            for value in command_values
+        ) or any(
             _path_lands_in_memory(root, value) for value in path_values
         ):
             raise PrivacyError(
