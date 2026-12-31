@@ -29,8 +29,9 @@ from __future__ import annotations
 import argparse
 import datetime as _dt
 import json
+import re
 import sys
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 _CONNECTOR_LOADER_PATH = __import__("pathlib").Path(__file__).with_name("_loader.py")
 exec(compile(_CONNECTOR_LOADER_PATH.read_bytes(), str(_CONNECTOR_LOADER_PATH), "exec",
@@ -95,6 +96,28 @@ def series(article, project="en.wikipedia", granularity="monthly",
     }
 
 
+def arabic_title(article, project):
+    """Return (linked Arabic title, error); never guess a translated title."""
+    if not re.fullmatch(r"[a-z0-9-]+\.wikipedia", project):
+        return None, "expected a Wikipedia language project for title lookup"
+    query = urlencode({"action": "query", "prop": "langlinks", "lllang": "ar",
+                       "titles": article, "redirects": 1, "format": "json", "formatversion": 2})
+    response = _http.get_json(f"https://{project}.org/w/api.php?{query}")
+    if response.get("error"):
+        return None, "interlanguage lookup failed: %s" % response["error"]
+    payload = response.get("json") or {}
+    pages = payload.get("query", {}).get("pages", []) if isinstance(payload, dict) else []
+    if len(pages) != 1:
+        return None, "interlanguage lookup did not return one source page"
+    page = pages[0]
+    if page.get("missing") or page.get("invalid"):
+        return None, "source page not found on %s" % project
+    for link in page.get("langlinks", []):
+        if link.get("lang") == "ar" and link.get("title"):
+            return link["title"], None
+    return None, "no Arabic interlanguage link"
+
+
 def _positive_int(value):
     """argparse type: reject non-positive windows (an inverted range otherwise)."""
     n = int(value)
@@ -120,16 +143,46 @@ def build_parser():
                    help="Window for monthly granularity (full months).")
     p.add_argument("--days", type=_positive_int, default=30,
                    help="Window for daily granularity.")
+    p.add_argument("--bilingual-ar", action="store_true",
+                   help="Also query ar.wikipedia and sum bilingual EN+AR attention views.")
+    p.add_argument("--compute-sov", action="store_true",
+                   help="Compute Attention Share of Voice (SOV%%) across the article panel.")
     return p
 
 
 def main(argv=None):
     args = build_parser().parse_args(argv)
     start, end = default_range(args.granularity, args.months, args.days)
-    results = [series(a, args.project, args.granularity, start, end)
-               for a in args.articles]
-    out = results[0] if len(results) == 1 else {"count": len(results),
-                                                "results": results}
+    results = []
+    for a in args.articles:
+        r_primary = series(a, args.project, args.granularity, start, end)
+        if args.bilingual_ar and args.project != "ar.wikipedia":
+            title, error = arabic_title(a, args.project)
+            primary_views = None if r_primary["error"] else r_primary["total"]
+            ar_views = None
+            if title is not None:
+                ar = series(title, "ar.wikipedia", args.granularity, start, end)
+                error = ar["error"]
+                if not error:
+                    ar_views = ar["total"]
+            r_primary["en_views" if args.project == "en.wikipedia" else "primary_views"] = primary_views
+            r_primary.update(ar_article=title, ar_views=ar_views,
+                             total=None if None in (primary_views, ar_views) else primary_views + ar_views)
+            if error:
+                errors = [r_primary["error"], f"ar.wikipedia: {error}"]
+                r_primary["error"] = "; ".join(e for e in errors if e)
+        results.append(r_primary)
+    if len(results) == 1 and not args.compute_sov:
+        out = results[0]
+    else:
+        out = {"count": len(results), "results": results}
+        if args.bilingual_ar or args.compute_sov:
+            # One unknown article makes the denominator unknown for every share.
+            total = None if any(r["error"] for r in results) else sum(r["total"] for r in results)
+            out["panel_total_views"] = total
+            if args.compute_sov:
+                for r in results:
+                    r["attention_sov_pct"] = round(r["total"] / total * 100, 2) if total else None
     print(json.dumps(out, indent=2, ensure_ascii=False))
     failed = [r for r in results if r.get("error")]
     if failed:
