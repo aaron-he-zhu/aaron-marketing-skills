@@ -2,7 +2,7 @@
 
 # Aaron Marketing Skills
 
-**120 skills de marketing, 7 disciplinas, um contrato — o teu AI marketing staff, instalável como plugin, skills portáteis ou uma equipa de 8 bots.**
+**120 skills de marketing, 7 disciplinas, um contrato — o seu AI marketing staff, instalável como plugin, skills portáteis ou uma equipe de 8 bots.**
 
 <p align="center">
   <a href="https://github.com/aaron-he-zhu/aaron-marketing-skills"><img src="https://img.shields.io/github/stars/aaron-he-zhu/aaron-marketing-skills?style=flat" alt="GitHub Stars"></a>
@@ -22,7 +22,7 @@
 
 </div>
 
-Um **AI marketing staff que instalas, não que prompts** — 120 agent skills que correm como um plugin com comandos e memória, como skills portáteis em 70+ hosts, ou como um **AI Staff de 8 bots** em hosts de bots nomeados (Grok Bot, Hermes Bot Mode). Sete disciplinas e uma camada de protocolo compartilhada, num relance:
+Um **AI marketing staff que você instala, em vez de escrever prompts** — 120 agent skills que rodam como um plugin com comandos e memória, como skills portáteis em 70+ hosts, ou como um **AI Staff de 8 bots** em hosts de bots nomeados (Grok Bot, Hermes Bot Mode). Sete disciplinas e uma camada de protocolo compartilhada, num relance:
 
 | Camada | Skills | Ciclo de vida (diretórios de fase) | Framework → gate | Ponto de entrada |
 |-------|--------|-------------------------------|------------------|------------|
@@ -113,15 +113,15 @@ A raiz do repositório é a fonte de autoria, **não** a raiz de instalação pa
 
 ### AI Staff
 
-Em hosts de bots nomeados (**Grok Bot** da xAI, **Bot Mode** do Hermes Agent) este bundle não se instala como um monte de 120 skills — instala-se como **equipa**: oito colegas com nome a quem falas como a colegas. Sete especialistas possuem cada um um corredor — `aaron-narrative`, `aaron-seo-geo`, `aaron-social`, `aaron-email`, `aaron-ad`, `aaron-influencer`, `aaron-launch` — e o **`aaron-chief`** conduz a secretária: segura os 8 registos de protocolo e encaminha qualquer objetivo cruzado por @mention (visited set, teto de três handoffs). É o mesmo organograma de chefe de staff mais especialistas para o qual estes hosts foram feitos, derivado do mesmo catálogo tipado das outras formas de instalação: as 120 skills, cobertas exatamente uma vez, sem um segundo inventário.
+Em hosts de bots nomeados (**Grok Bot** da xAI, **Bot Mode** do Hermes Agent) este bundle não se instala como um monte de 120 skills — instala-se como **equipe**: oito colegas com nome, com quem você fala como fala com colegas. Cada um dos sete especialistas cuida de uma área — `aaron-narrative`, `aaron-seo-geo`, `aaron-social`, `aaron-email`, `aaron-ad`, `aaron-influencer`, `aaron-launch` — e o **`aaron-chief`** coordena a operação: guarda os 8 registros de protocolo e encaminha qualquer objetivo cruzado por @mention (visited set, teto de três handoffs). É o mesmo organograma de chefe de staff mais especialistas para o qual estes hosts foram feitos, derivado do mesmo catálogo tipado das outras formas de instalação: as 120 skills, cobertas exatamente uma vez, sem um segundo inventário.
 
-Diz ao `@aaron-chief` «launch v2 on Product Hunt in three weeks» e o plano volta por `@aaron-launch`, `@aaron-email` e `@aaron-social` — cada bot responde só no seu corredor.
+Diga ao `@aaron-chief` «launch v2 on Product Hunt in three weeks» e o plano volta por `@aaron-launch`, `@aaron-email` e `@aaron-social` — cada bot responde só pela sua área.
 
 ```bash
 python3 scripts/generate-bot-projections.py --output /private/path/aaron-bot-roster
 ```
 
-O gerador escreve 8 bundles de perfil Hermes instaláveis (`hermes/<bot>/`, manifests ligados por hash) mais o pack de setup do Grok Bot (`grok/bot-cards.md`, listas de enable, checklist). Os bundles de staff são **Tier-1 estáticos**: sem conectores, MCP, cron ou runtimes; os auditors devolvem `NOT_SCORED` em vez de adivinhar; as escritas de registo e memória ficam propose-only. No Grok Bot, todos os bots de um membro partilham um computador na nuvem — os nomes dos bots não são fronteiras de segurança. Passos de deploy, ressalvas do host e backlog de smoke owner-run: [agent-compatibility.md](agent-compatibility.md#named-bot-roster-deployment-grok-bot--hermes-bot-mode).
+O gerador escreve 8 bundles de perfil Hermes instaláveis (`hermes/<bot>/`, manifests ligados por hash) mais o pack de setup do Grok Bot (`grok/bot-cards.md`, listas de enable, checklist). Os bundles de staff são **Tier-1 estáticos**: sem conectores, MCP, cron ou runtimes; os auditors devolvem `NOT_SCORED` em vez de adivinhar; as escritas de registro e memória ficam propose-only. No Grok Bot, todos os bots de um membro compartilham um computador na nuvem — os nomes dos bots não são fronteiras de segurança. Passos de deploy, ressalvas do host e backlog de smoke owner-run: [agent-compatibility.md](agent-compatibility.md#named-bot-roster-deployment-grok-bot--hermes-bot-mode).
 
 ---
 
