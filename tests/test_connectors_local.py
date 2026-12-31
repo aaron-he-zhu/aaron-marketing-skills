@@ -1133,6 +1133,64 @@ class PageviewsTests(unittest.TestCase):
         self.assertIn("Claude_%28language_model%29%2Fx", url)
         self.assertIn("/monthly/", url)
 
+    def _cli(self, args, responses):
+        import contextlib
+        import json
+
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(pageviews._http, "get_json", side_effect=responses) as get, \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = pageviews.main(args)
+        return rc, json.loads(out.getvalue()), err.getvalue(), [c.args[0] for c in get.call_args_list]
+
+    def test_bilingual_uses_linked_title_and_preserves_measured_zero(self):
+        from urllib.parse import parse_qs, unquote, urlsplit
+
+        views = {"json": {"items": [{"views": 8}]}}
+        zero = {"json": {"items": [{"views": 0}]}}
+        link = {"json": {"query": {"pages": [{"langlinks": [{"lang": "ar", "title": "القمر"}]}]}}}
+        rc, panel, err, calls = self._cli(["Moon", "--bilingual-ar", "--compute-sov"], [views, link, zero])
+        self.assertEqual((rc, err), (0, ""))
+        self.assertEqual(parse_qs(urlsplit(calls[1]).query)["lllang"], ["ar"])
+        self.assertIn("/ar.wikipedia/all-access/user/القمر/", unquote(calls[2]))
+        row = panel["results"][0]
+        self.assertEqual((row["ar_views"], row["en_views"], panel["panel_total_views"], row["attention_sov_pct"]),
+                         (0, 8, 8, 100))
+
+    def test_missing_link_invalidates_panel_shares_without_guessing_title(self):
+        views = {"json": {"items": [{"views": 8}]}}
+        linked = {"json": {"query": {"pages": [{"langlinks": [{"lang": "ar", "title": "القمر"}]}]}}}
+        missing = {"json": {"query": {"pages": [{"title": "Other"}]}}}
+        rc, panel, err, calls = self._cli(["Moon", "Other", "--bilingual-ar", "--compute-sov"],
+                                          [views, linked, views, views, missing])
+        self.assertEqual(rc, 0)  # Existing partial-success exit convention.
+        self.assertEqual(len(calls), 5)
+        self.assertIn("no Arabic interlanguage link", err)
+        first, other = panel["results"]
+        self.assertEqual(first["total"], 16)
+        self.assertIsNone(other["ar_views"])
+        self.assertIsNone(other["total"])
+        self.assertIsNone(panel["panel_total_views"])
+        self.assertIsNone(first["attention_sov_pct"])
+        self.assertIsNone(other["attention_sov_pct"])
+
+    def test_linked_title_without_view_data_is_not_zero(self):
+        link = {"json": {"query": {"pages": [{"langlinks": [{"lang": "ar", "title": "القمر"}]}]}}}
+        rc, row, err, _ = self._cli(["Moon", "--bilingual-ar"], [
+            {"json": {"items": [{"views": 5}]}}, link, {"error": "HTTP 404"}])
+        self.assertEqual(rc, 2)
+        self.assertIn("ar.wikipedia: HTTP 404", err)
+        self.assertIsNone(row["ar_views"])
+        self.assertIsNone(row["total"])
+
+    def test_default_panel_does_not_request_translations(self):
+        views = {"json": {"items": [{"views": 8}]}}
+        rc, panel, _, calls = self._cli(["Moon", "Sun"], [views, views])
+        self.assertEqual(rc, 0)
+        self.assertEqual(set(panel), {"count", "results"})
+        self.assertEqual(len(calls), 2)
+        self.assertNotIn("ar_views", panel["results"][0])
+
     def test_default_range_monthly_uses_full_months(self):
         start, end = pageviews.default_range(
             "monthly", months=3, today=_dt.date(2026, 7, 4))
